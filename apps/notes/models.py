@@ -7,12 +7,13 @@ class Note(models.Model): # Поля модели
 	title = models.CharField(max_length=200, verbose_name='Заголовок',
 						  help_text='Введите заголовок заметки')
 	content = models.TextField(validators=[MaxLengthValidator(10000)],
-							verbose_name='Содержание', help_text='Введите содержание заметки')
+							verbose_name='Содержание',
+							help_text='Введите содержание заметки')
 	created_at = models.DateTimeField(
 		auto_now_add=True,
 		verbose_name='Дата создания',
 	)
-	update_at = models.DateTimeField(
+	updated_at = models.DateTimeField(
 		auto_now=True,
 		verbose_name='Дата обновления',
 	)

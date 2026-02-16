@@ -5,7 +5,7 @@ from rest_framework.response import Response
 from django.utils.decorators import method_decorator
 from django.views.decorators.cache import cache_page
 from .models import Note
-from .serializers import NoteSerializers, NoteCreateSerializer, NoteUpdateSerializer
+from .serializers import NoteSerializer, NoteCreateSerializer, NoteUpdateSerializer
 
 class NoteListCreateView(generics.ListCreateAPIView):
 	# Представление для списка и создания заметок
@@ -15,11 +15,11 @@ class NoteListCreateView(generics.ListCreateAPIView):
 		# Возвращает подходящий сериализатор в зависимости от запроса
 		if self.request.method =='POST':
 			return NoteCreateSerializer
-		return NoteSerializers
+		return NoteSerializer
 	
 	def get(self, request, *args, **kwargs):
 		# Обрабатывает гет запрос для получения списка заметок
-		return super().get(request,*args, **kwargs)
+		return super().get(request, *args, **kwargs)
 
 class NoteDetailView(generics.RetrieveUpdateDestroyAPIView):
 	queryset = Note.objects.all()
@@ -28,7 +28,7 @@ class NoteDetailView(generics.RetrieveUpdateDestroyAPIView):
 		# Возвращает подходящий сериализатор в зависимости от запроса
 		if self.request.method in ['PUT', 'PATCH']:
 			return NoteUpdateSerializer
-		return NoteSerializers
+		return NoteSerializer
 	
 	def update(self, requset, *args, **kwargs):
 		#Обрабатывает обновление заметки с валидацией
